@@ -21,7 +21,7 @@ class MinHasherTest extends CheckProperties {
 }
 
 class MinHasherSpec extends AnyWordSpec with Matchers {
-  val r: ju.Random = new java.util.Random
+  val r: ju.Random = new java.util.Random(1)
 
   def test[H](mh: MinHasher[H], similarity: Double, epsilon: Double): Assertion = {
     val (set1, set2) = randomSets(similarity)
@@ -39,16 +39,16 @@ class MinHasherSpec extends AnyWordSpec with Matchers {
     val sharedFraction = 1 - uniqueFraction
     val unique1 = 1
       .to((s * uniqueFraction).toInt)
-      .map(_ => math.random)
+      .map(_ => r.nextDouble())
       .toSet
     val unique2 = 1
       .to((s * uniqueFraction).toInt)
-      .map(_ => math.random)
+      .map(_ => r.nextDouble())
       .toSet
 
     val shared = 1
       .to((s * sharedFraction).toInt)
-      .map(_ => math.random)
+      .map(_ => r.nextDouble())
       .toSet
     (unique1 ++ shared, unique2 ++ shared)
   }
